@@ -10,11 +10,22 @@ billing_bp = Blueprint("billing", __name__)
 @login_required
 def billing():
 
-    bill_list = Bill.query.all()
+    search = request.args.get("search", "")
+
+    if search:
+
+        bill_list = Bill.query.filter(
+            Bill.patient_name.ilike(f"%{search}%")
+        ).all()
+
+    else:
+
+        bill_list = Bill.query.all()
 
     return render_template(
         "billing.html",
-        bills=bill_list
+        bills=bill_list,
+        search=search
     )
 
 

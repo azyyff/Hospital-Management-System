@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import check_password_hash
 from database import db
 from models import Patient, Doctor, Appointment, Bill, User

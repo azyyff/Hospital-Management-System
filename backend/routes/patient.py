@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, render_template, request, redirect, flash
 from database import db
 from models import Patient
 from auth import login_required
@@ -9,8 +9,24 @@ patient_bp = Blueprint("patient", __name__)
 @patient_bp.route("/patients")
 @login_required
 def patients():
-    patient_list = Patient.query.all()
-    return render_template("patients.html", patients=patient_list)
+
+    search = request.args.get("search", "")
+
+    if search:
+
+        patient_list = Patient.query.filter(
+            Patient.name.ilike(f"%{search}%")
+        ).all()
+
+    else:
+
+        patient_list = Patient.query.all()
+
+    return render_template(
+        "patients.html",
+        patients=patient_list,
+        search=search
+    )
 
 
 @patient_bp.route("/add_patient", methods=["GET", "POST"])
@@ -28,6 +44,7 @@ def add_patient():
 
         db.session.add(patient)
         db.session.commit()
+        flash("Patient added successfully!", "success")
 
         return redirect("/patients")
 
@@ -48,6 +65,8 @@ def edit_patient(id):
         patient.disease = request.form["disease"]
 
         db.session.commit()
+        flash("Patient updated successfully!", "warning")
+
 
         return redirect("/patients")
 
@@ -62,5 +81,6 @@ def delete_patient(id):
 
     db.session.delete(patient)
     db.session.commit()
+    flash("Patient deleted successfully!", "danger")
 
     return redirect("/patients")

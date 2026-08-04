@@ -21,6 +21,37 @@
 
 </div>
 
+<form method="GET" class="row mb-4">
+
+    <div class="col-md-8">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="🔍 Search bill by patient..."
+            value="{{ search }}">
+
+    </div>
+
+    <div class="col-md-2">
+
+        <button class="btn btn-primary w-100">
+            Search
+        </button>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <a href="/billing" class="btn btn-secondary w-100">
+            Reset
+        </a>
+
+    </div>
+
+</form>
+
 <div class="card shadow">
 
 <div class="card-body">

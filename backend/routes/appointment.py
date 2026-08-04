@@ -10,11 +10,22 @@ appointment_bp = Blueprint("appointment", __name__)
 @login_required
 def appointments():
 
-    appointment_list = Appointment.query.all()
+    search = request.args.get("search", "")
+
+    if search:
+
+        appointment_list = Appointment.query.filter(
+            Appointment.patient_name.ilike(f"%{search}%")
+        ).all()
+
+    else:
+
+        appointment_list = Appointment.query.all()
 
     return render_template(
         "appointments.html",
-        appointments=appointment_list
+        appointments=appointment_list,
+        search=search
     )
 
 

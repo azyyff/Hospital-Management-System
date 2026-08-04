@@ -9,8 +9,24 @@ doctor_bp = Blueprint("doctor", __name__)
 @doctor_bp.route("/doctors")
 @login_required
 def doctors():
-    doctor_list = Doctor.query.all()
-    return render_template("doctors.html", doctors=doctor_list)
+
+    search = request.args.get("search", "")
+
+    if search:
+
+        doctor_list = Doctor.query.filter(
+            Doctor.name.ilike(f"%{search}%")
+        ).all()
+
+    else:
+
+        doctor_list = Doctor.query.all()
+
+    return render_template(
+        "doctors.html",
+        doctors=doctor_list,
+        search=search
+    )
 
 
 @doctor_bp.route("/add_doctor", methods=["GET", "POST"])
