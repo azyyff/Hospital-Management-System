@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>
+            <i class="bi bi-people-fill"></i>
+            Patient Records
+        </h2>
+        <p class="text-muted">Manage all hospital patients</p>
+    </div>
+
+    <a href="/add_patient" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i>
+        Add Patient
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-primary">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Disease</th>
+                <th width="180">Actions</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for patient in patients %}
+
+            <tr>
+
+                <td>{{ patient.id }}</td>
+
+                <td>{{ patient.name }}</td>
+
+                <td>{{ patient.age }}</td>
+
+                <td>{{ patient.gender }}</td>
+
+                <td>{{ patient.disease }}</td>
+
+                <td>
+
+                    <a href="/edit_patient/{{ patient.id }}"
+                       class="btn btn-primary btn-sm">
+
+                        <i class="bi bi-pencil-square"></i>
+                        Edit
+
+                    </a>
+
+                    <a href="/delete_patient/{{ patient.id }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this patient?')">
+
+                        <i class="bi bi-trash"></i>
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="6" class="text-center">
+
+                    No Patients Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

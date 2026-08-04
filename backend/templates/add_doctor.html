@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        <h3>
+            <i class="bi bi-person-plus-fill"></i>
+            Add Doctor
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Doctor Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter doctor's name"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Specialization</label>
+
+                <input
+                    type="text"
+                    name="specialization"
+                    class="form-control"
+                    placeholder="e.g. Cardiology"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Experience (Years)</label>
+
+                <input
+                    type="number"
+                    name="experience"
+                    class="form-control"
+                    placeholder="Enter years of experience"
+                    required>
+
+            </div>
+
+            <button class="btn btn-success">
+                <i class="bi bi-check-circle"></i>
+                Save Doctor
+            </button>
+
+            <a href="/doctors" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-warning">
+
+        <h3>
+            <i class="bi bi-pencil-square"></i>
+            Edit Bill
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Patient Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="patient_name"
+                       value="{{ bill.patient_name }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Doctor Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="doctor_name"
+                       value="{{ bill.doctor_name }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Amount (₹)</label>
+                <input type="number"
+                       class="form-control"
+                       name="amount"
+                       value="{{ bill.amount }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Payment Status</label>
+
+                <select name="status" class="form-select">
+
+                    <option value="Paid"
+                        {% if bill.status=="Paid" %}selected{% endif %}>
+                        Paid
+                    </option>
+
+                    <option value="Pending"
+                        {% if bill.status=="Pending" %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-warning">
+                <i class="bi bi-check-circle"></i>
+                Update Bill
+            </button>
+
+            <a href="/billing" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

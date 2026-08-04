@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="bi bi-speedometer2"></i>
+    Dashboard
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card shadow bg-primary text-white">
+
+<div class="card-body">
+
+<h5><i class="bi bi-people-fill"></i> Patients</h5>
+
+<h1>{{ total_patients }}</h1>
+
+<p>Total Registered Patients</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow bg-success text-white">
+
+<div class="card-body">
+
+<h5><i class="bi bi-person-badge-fill"></i> Doctors</h5>
+
+<h1>{{ total_doctors }}</h1>
+
+<p>Total Doctors</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow bg-warning text-dark">
+
+<div class="card-body">
+
+<h5><i class="bi bi-calendar-check"></i> Appointments</h5>
+
+<h1>{{ total_appointments }}</h1>
+
+<p>Scheduled Appointments</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow bg-danger text-white">
+
+<div class="card-body">
+
+<h5><i class="bi bi-cash-stack"></i> Bills</h5>
+
+<h1>{{ total_bills }}</h1>
+
+<p>Generated Bills</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow mt-5">
+
+<div class="card-header bg-white">
+
+<h4>
+🏥 Welcome
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<h5>Hello, {{ username }} 👋</h5>
+
+<p>
+
+Welcome to the Hospital Management System.
+
+Use the menu on the left to manage Patients, Doctors,
+Appointments and Billing.
+
+</p>
+
+</div>
+
+</div>
+
+{% endblock %}
