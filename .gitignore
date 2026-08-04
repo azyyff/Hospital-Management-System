@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+backend/__pycache__/
+backend/instance/
+
+patient_records/
+doctor_records/
+billing/
+backups/

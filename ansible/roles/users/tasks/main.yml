@@ -1,0 +1,37 @@
+---
+# Create groups
+- name: Ensure groups exist
+  group:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - doctors
+    - nurses
+    - admins
+
+# Create users
+- name: Ensure users exist
+  user:
+    name: "{{ item.name }}"
+    group: "{{ item.group }}"
+    shell: /bin/bash
+    create_home: yes
+    state: present
+  loop:
+    - { name: doctor, group: doctors }
+    - { name: nurse, group: nurses }
+    - { name: admin, group: admins }
+
+# Create hospital directories
+- name: Create hospital directories
+  file:
+    path: "/opt/hospital-management/{{ item.name }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { name: "doctor_records", owner: "doctor", group: "doctors", mode: "0770" }
+    - { name: "patient_records", owner: "nurse", group: "nurses", mode: "0770" }
+    - { name: "billing", owner: "admin", group: "admins", mode: "0750" }
+    - { name: "backups", owner: "admin", group: "admins", mode: "0755" }

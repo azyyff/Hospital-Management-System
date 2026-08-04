@@ -1,0 +1,74 @@
+from flask import Blueprint, render_template, request, redirect
+from database import db
+from models import Appointment
+from auth import login_required
+
+appointment_bp = Blueprint("appointment", __name__)
+
+
+@appointment_bp.route("/appointments")
+@login_required
+def appointments():
+
+    appointment_list = Appointment.query.all()
+
+    return render_template(
+        "appointments.html",
+        appointments=appointment_list
+    )
+
+
+@appointment_bp.route("/add_appointment", methods=["GET", "POST"])
+@login_required
+def add_appointment():
+
+    if request.method == "POST":
+
+        appointment = Appointment(
+            patient_name=request.form["patient_name"],
+            doctor_name=request.form["doctor_name"],
+            appointment_date=request.form["appointment_date"]
+        )
+
+        db.session.add(appointment)
+        db.session.commit()
+
+        return redirect("/appointments")
+
+    return render_template("add_appointment.html")
+
+
+
+@appointment_bp.route("/edit_appointment/<int:id>", methods=["GET", "POST"])
+@login_required
+def edit_appointment(id):
+
+    appointment = Appointment.query.get_or_404(id)
+
+    if request.method == "POST":
+
+        appointment.patient_name = request.form["patient_name"]
+        appointment.doctor_name = request.form["doctor_name"]
+        appointment.appointment_date = request.form["appointment_date"]
+        appointment.status = request.form["status"]
+
+        db.session.commit()
+
+        return redirect("/appointments")
+
+    return render_template(
+        "edit_appointment.html",
+        appointment=appointment
+    )
+
+
+@appointment_bp.route("/delete_appointment/<int:id>")
+@login_required
+def delete_appointment(id):
+
+    appointment = Appointment.query.get_or_404(id)
+
+    db.session.delete(appointment)
+    db.session.commit()
+
+    return redirect("/appointments")

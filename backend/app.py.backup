@@ -1,0 +1,139 @@
+from flask import Flask, render_template, request, redirect
+from database import db
+from models import Patient, Doctor
+
+app = Flask(__name__)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///hospital.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db.init_app(app)
+
+with app.app_context():
+    db.create_all()
+
+
+@app.route("/")
+def home():
+    total_patients = Patient.query.count()
+    total_doctors = Doctor.query.count()
+
+    return render_template(
+        "index.html",
+        total_patients=total_patients,
+        total_doctors=total_doctors
+    )
+
+
+@app.route("/patients")
+def patients():
+    patient_list = Patient.query.all()
+    return render_template("patients.html", patients=patient_list)
+
+
+@app.route("/add_patient", methods=["GET", "POST"])
+def add_patient():
+
+    if request.method == "POST":
+
+        patient = Patient(
+            name=request.form["name"],
+            age=request.form["age"],
+            gender=request.form["gender"],
+            disease=request.form["disease"]
+        )
+
+        db.session.add(patient)
+        db.session.commit()
+
+        return redirect("/patients")
+
+    return render_template("add_patient.html")
+
+
+@app.route("/doctors")
+def doctors():
+
+    doctor_list = Doctor.query.all()
+
+    return render_template("doctors.html", doctors=doctor_list)
+
+
+@app.route("/add_doctor", methods=["GET", "POST"])
+def add_doctor():
+
+    if request.method == "POST":
+
+        doctor = Doctor(
+            name=request.form["name"],
+            specialization=request.form["specialization"],
+            experience=request.form["experience"]
+        )
+
+        db.session.add(doctor)
+        db.session.commit()
+
+        return redirect("/doctors")
+
+    return render_template("add_doctor.html")
+
+
+@app.route("/edit_doctor/<int:id>", methods=["GET","POST"])
+def edit_doctor(id):
+
+    doctor = Doctor.query.get_or_404(id)
+
+    if request.method == "POST":
+
+        doctor.name = request.form["name"]
+        doctor.specialization = request.form["specialization"]
+        doctor.experience = request.form["experience"]
+
+        db.session.commit()
+
+        return redirect("/doctors")
+
+    return render_template("edit_doctor.html", doctor=doctor)
+
+
+@app.route("/delete_doctor/<int:id>")
+def delete_doctor(id):
+
+    doctor = Doctor.query.get_or_404(id)
+
+    db.session.delete(doctor)
+    db.session.commit()
+
+    return redirect("/doctors")
+
+@app.route("/edit_patient/<int:id>", methods=["GET", "POST"])
+def edit_patient(id):
+
+    patient = Patient.query.get_or_404(id)
+
+    if request.method == "POST":
+        patient.name = request.form["name"]
+        patient.age = request.form["age"]
+        patient.gender = request.form["gender"]
+        patient.disease = request.form["disease"]
+
+        db.session.commit()
+
+        return redirect("/patients")
+
+    return render_template("edit_patient.html", patient=patient)
+
+
+@app.route("/delete_patient/<int:id>")
+def delete_patient(id):
+
+    patient = Patient.query.get_or_404(id)
+
+    db.session.delete(patient)
+    db.session.commit()
+
+    return redirect("/patients")
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)

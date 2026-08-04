@@ -1,0 +1,12 @@
+---
+- name: Install common packages
+  dnf:
+    name:
+      - git
+      - curl
+      - wget
+      - vim
+      - tree
+      - unzip
+      - zip
+    state: present

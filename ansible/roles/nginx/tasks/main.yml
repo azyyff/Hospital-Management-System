@@ -1,0 +1,33 @@
+---
+- name: Install Nginx
+  dnf:
+    name: nginx
+    state: present
+
+- name: Enable Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Create hospital landing page
+  copy:
+    dest: /usr/share/nginx/html/index.html
+    content: |
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <title>Hospital Management System</title>
+      </head>
+      <body>
+          <h1>Hospital Management System</h1>
+          <h2>DevOps Capstone Project</h2>
+
+          <p>Linux Administration ✔</p>
+          <p>Ansible Automation ✔</p>
+          <p>AWS Implementation ⏳</p>
+          <p>Docker ⏳</p>
+          <p>Kubernetes ⏳</p>
+
+      </body>
+      </html>

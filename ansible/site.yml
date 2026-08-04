@@ -1,0 +1,10 @@
+---
+- name: Hospital Management Server Configuration
+  hosts: hospital
+  become: yes
+
+  roles:
+    - common
+    - users
+    - firewall
+    - nginx

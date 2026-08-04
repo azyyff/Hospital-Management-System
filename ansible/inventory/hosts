@@ -1,0 +1,2 @@
+[hospital]
+localhost ansible_connection=local ansible_user=ec2-user
