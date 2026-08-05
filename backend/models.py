@@ -24,6 +24,7 @@ class Appointment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
     patient_name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
 
     doctor_name = db.Column(db.String(100), nullable=False)
 

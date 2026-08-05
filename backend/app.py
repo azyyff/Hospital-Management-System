@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import check_password_hash, generate_password_hash
+from extensions import mail
 from database import db
 from models import Patient, Doctor, Appointment, Bill, User
 from routes.patient import patient_bp
@@ -14,7 +15,18 @@ app.secret_key = "hospital_secret_key"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///hospital.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+# ---------------- Mail Configuration ---------------- #
+
+app.config["MAIL_SERVER"] = "smtp.gmail.com"
+app.config["MAIL_PORT"] = 587
+app.config["MAIL_USE_TLS"] = True
+app.config["MAIL_USERNAME"] = "asifsanal81@gmail.com"
+app.config["MAIL_PASSWORD"] = "vdivsczuzfgyqhgb"
+app.config["MAIL_DEFAULT_SENDER"] = "asifsanal81@gmail.com"
+
 db.init_app(app)
+
+mail.init_app(app)
 
 app.register_blueprint(patient_bp)
 app.register_blueprint(doctor_bp)
@@ -71,29 +83,13 @@ def home():
         db.func.sum(Bill.amount)
     ).scalar() or 0
 
-    paid_bills = Bill.query.filter_by(
-        status="Paid"
-    ).count()
+    paid_bills = Bill.query.filter_by(status="Paid").count()
+    pending_bills = Bill.query.filter_by(status="Pending").count()
 
-    pending_bills = Bill.query.filter_by(
-        status="Pending"
-    ).count()
-
-    recent_patients = Patient.query.order_by(
-        Patient.id.desc()
-    ).limit(5).all()
-
-    recent_doctors = Doctor.query.order_by(
-        Doctor.id.desc()
-    ).limit(5).all()
-
-    recent_appointments = Appointment.query.order_by(
-        Appointment.id.desc()
-    ).limit(5).all()
-
-    recent_bills = Bill.query.order_by(
-        Bill.id.desc()
-    ).limit(5).all()
+    recent_patients = Patient.query.order_by(Patient.id.desc()).limit(5).all()
+    recent_doctors = Doctor.query.order_by(Doctor.id.desc()).limit(5).all()
+    recent_appointments = Appointment.query.order_by(Appointment.id.desc()).limit(5).all()
+    recent_bills = Bill.query.order_by(Bill.id.desc()).limit(5).all()
 
     return render_template(
         "index.html",
@@ -122,14 +118,9 @@ def change_password():
         new_password = request.form["new_password"]
         confirm_password = request.form["confirm_password"]
 
-        user = User.query.filter_by(
-            username=session["user"]
-        ).first()
+        user = User.query.filter_by(username=session["user"]).first()
 
-        if not check_password_hash(
-            user.password,
-            current_password
-        ):
+        if not check_password_hash(user.password, current_password):
             flash("Current password is incorrect.", "danger")
             return redirect("/change_password")
 
@@ -138,7 +129,6 @@ def change_password():
             return redirect("/change_password")
 
         user.password = generate_password_hash(new_password)
-
         db.session.commit()
 
         flash("Password changed successfully.", "success")
@@ -152,9 +142,7 @@ def change_password():
 @login_required
 def profile():
 
-    user = User.query.filter_by(
-        username=session["user"]
-    ).first()
+    user = User.query.filter_by(username=session["user"]).first()
 
     return render_template(
         "profile.html",

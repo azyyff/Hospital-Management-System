@@ -125,6 +125,25 @@
 
 </div>
 
+
+<div class="card shadow mt-4">
+
+<div class="card-header">
+
+<h4>
+📊 Hospital Statistics
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<canvas id="hospitalChart"></canvas>
+
+</div>
+
+</div>
+
 <div class="row mt-4">
 
     <div class="col-md-4">
@@ -378,5 +397,37 @@
     </div>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx=document.getElementById('hospitalChart');
+
+new Chart(ctx,{
+    type:'bar',
+    data:{
+        labels:[
+            'Patients',
+            'Doctors',
+            'Appointments',
+            'Bills'
+        ],
+        datasets:[{
+            label:'Hospital Statistics',
+            data:[
+                {{ total_patients }},
+                {{ total_doctors }},
+                {{ total_appointments }},
+                {{ total_bills }}
+            ]
+        }]
+    },
+    options:{
+        responsive:true
+    }
+});
+
+</script>
 
 {% endblock %}

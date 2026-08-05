@@ -1,4 +1,7 @@
 from flask import Blueprint, render_template, request, redirect
+from flask import make_response
+from reportlab.pdfgen import canvas
+from io import BytesIO
 from database import db
 from models import Bill
 from auth import login_required, admin_required
@@ -80,3 +83,60 @@ def delete_bill(id):
     db.session.commit()
 
     return redirect("/billing")
+
+
+
+
+@billing_bp.route("/export_bills")
+@login_required
+def export_bills():
+
+    bills = Bill.query.all()
+
+    buffer = BytesIO()
+
+    pdf = canvas.Canvas(buffer)
+
+    pdf.setTitle("Hospital Billing Report")
+
+    pdf.setFont("Helvetica-Bold", 18)
+    pdf.drawString(180, 800, "Hospital Billing Report")
+
+    pdf.setFont("Helvetica-Bold", 12)
+    pdf.drawString(40, 770, "ID")
+    pdf.drawString(80, 770, "Patient")
+    pdf.drawString(220, 770, "Doctor")
+    pdf.drawString(360, 770, "Amount")
+    pdf.drawString(450, 770, "Status")
+
+    y = 745
+
+    pdf.setFont("Helvetica", 11)
+
+    for bill in bills:
+
+        pdf.drawString(40, y, str(bill.id))
+        pdf.drawString(80, y, bill.patient_name)
+        pdf.drawString(220, y, bill.doctor_name)
+        pdf.drawString(360, y, f"Rs. {bill.amount}")
+        pdf.drawString(450, y, bill.status)
+
+        y -= 25
+
+        if y < 50:
+            pdf.showPage()
+            y = 800
+
+    pdf.save()
+
+    buffer.seek(0)
+
+    response = make_response(buffer.getvalue())
+
+    response.headers["Content-Type"] = "application/pdf"
+
+    response.headers["Content-Disposition"] = (
+        "attachment; filename=Hospital_Billing_Report.pdf"
+    )
+
+    return response
