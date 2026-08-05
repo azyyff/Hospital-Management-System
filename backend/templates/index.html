@@ -9,104 +9,373 @@
 
 <div class="row g-4">
 
-<div class="col-md-3">
+    <div class="col-md-3">
 
-<div class="card shadow bg-primary text-white">
+        <div class="card shadow bg-primary text-white">
 
-<div class="card-body">
+            <div class="card-body">
 
-<h5><i class="bi bi-people-fill"></i> Patients</h5>
+                <h5><i class="bi bi-people-fill"></i> Patients</h5>
 
-<h1>{{ total_patients }}</h1>
+                <h1>{{ total_patients }}</h1>
 
-<p>Total Registered Patients</p>
+                <p>Total Registered Patients</p>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
+    </div>
 
-<div class="col-md-3">
+    <div class="col-md-3">
 
-<div class="card shadow bg-success text-white">
+        <div class="card shadow bg-success text-white">
 
-<div class="card-body">
+            <div class="card-body">
 
-<h5><i class="bi bi-person-badge-fill"></i> Doctors</h5>
+                <h5><i class="bi bi-person-badge-fill"></i> Doctors</h5>
 
-<h1>{{ total_doctors }}</h1>
+                <h1>{{ total_doctors }}</h1>
 
-<p>Total Doctors</p>
+                <p>Total Doctors</p>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
+    </div>
 
-<div class="col-md-3">
+    <div class="col-md-3">
 
-<div class="card shadow bg-warning text-dark">
+        <div class="card shadow bg-warning text-dark">
 
-<div class="card-body">
+            <div class="card-body">
 
-<h5><i class="bi bi-calendar-check"></i> Appointments</h5>
+                <h5><i class="bi bi-calendar-check"></i> Appointments</h5>
 
-<h1>{{ total_appointments }}</h1>
+                <h1>{{ total_appointments }}</h1>
 
-<p>Scheduled Appointments</p>
+                <p>Scheduled Appointments</p>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
+    </div>
 
-<div class="col-md-3">
+    <div class="col-md-3">
 
-<div class="card shadow bg-danger text-white">
+        <div class="card shadow bg-danger text-white">
 
-<div class="card-body">
+            <div class="card-body">
 
-<h5><i class="bi bi-cash-stack"></i> Bills</h5>
+                <h5><i class="bi bi-cash-stack"></i> Bills</h5>
 
-<h1>{{ total_bills }}</h1>
+                <h1>{{ total_bills }}</h1>
 
-<p>Generated Bills</p>
+                <p>Generated Bills</p>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
-
-</div>
-
-<div class="card shadow mt-5">
-
-<div class="card-header bg-white">
-
-<h4>
-🏥 Welcome
-</h4>
+    </div>
 
 </div>
 
-<div class="card-body">
+<div class="row g-4 mt-1">
 
-<h5>Hello, {{ username }} 👋</h5>
+    <div class="col-md-6">
 
-<p>
+        <div class="card shadow bg-dark text-white">
 
-Welcome to the Hospital Management System.
+            <div class="card-body">
 
-Use the menu on the left to manage Patients, Doctors,
-Appointments and Billing.
+                <h5>
+                    <i class="bi bi-currency-rupee"></i>
+                    Total Revenue
+                </h5>
 
-</p>
+                <h2>₹ {{ total_revenue }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow bg-secondary text-white">
+
+            <div class="card-body">
+
+                <h5>
+                    <i class="bi bi-hourglass-split"></i>
+                    Pending Bills
+                </h5>
+
+                <h2>{{ pending_bills }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+                    <i class="bi bi-people-fill"></i>
+                    Recent Patients
+                </h5>
+
+            </div>
+
+            <ul class="list-group list-group-flush">
+
+                {% for patient in recent_patients %}
+
+                <li class="list-group-item">
+
+                    {{ patient.name }}
+
+                    <span class="float-end text-muted">
+
+                        {{ patient.disease }}
+
+                    </span>
+
+                </li>
+
+                {% else %}
+
+                <li class="list-group-item text-center">
+
+                    No Patients
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    <i class="bi bi-person-badge-fill"></i>
+                    Recent Doctors
+                </h5>
+
+            </div>
+
+            <ul class="list-group list-group-flush">
+
+                {% for doctor in recent_doctors %}
+
+                <li class="list-group-item">
+
+                    {{ doctor.name }}
+
+                    <span class="float-end text-muted">
+
+                        {{ doctor.specialization }}
+
+                    </span>
+
+                </li>
+
+                {% else %}
+
+                <li class="list-group-item text-center">
+
+                    No Doctors
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-info text-white">
+
+                <h5 class="mb-0">
+                    <i class="bi bi-calendar-check"></i>
+                    Recent Appointments
+                </h5>
+
+            </div>
+
+            <ul class="list-group list-group-flush">
+
+                {% for appointment in recent_appointments %}
+
+                <li class="list-group-item">
+
+                    <strong>{{ appointment.patient_name }}</strong>
+
+                    <br>
+
+                    <small>
+
+                        {{ appointment.doctor_name }}
+
+                        •
+
+                        {{ appointment.appointment_date }}
+
+                    </small>
+
+                </li>
+
+                {% else %}
+
+                <li class="list-group-item text-center">
+
+                    No Appointments
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-white">
+
+        <h4>
+            🏥 Welcome
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5>Hello, {{ username }} 👋</h5>
+
+        <p>
+
+            Welcome to the Hospital Management System.
+
+            Use the menu on the left to manage Patients, Doctors,
+            Appointments and Billing.
+
+        </p>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        <h5>
+            <i class="bi bi-cash-stack"></i>
+            Recent Bills
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for bill in recent_bills %}
+
+                <tr>
+
+                    <td>{{ bill.id }}</td>
+                    <td>{{ bill.patient_name }}</td>
+                    <td>{{ bill.doctor_name }}</td>
+                    <td>₹ {{ bill.amount }}</td>
+
+                    <td>
+
+                        {% if bill.status == "Paid" %}
+
+                            <span class="badge bg-success">
+                                Paid
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="5" class="text-center">
+                        No Bills Available
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 

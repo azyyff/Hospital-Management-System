@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect
 from database import db
 from models import Appointment
-from auth import login_required
+from auth import login_required, admin_required
 
 appointment_bp = Blueprint("appointment", __name__)
 
@@ -30,7 +30,7 @@ def appointments():
 
 
 @appointment_bp.route("/add_appointment", methods=["GET", "POST"])
-@login_required
+@admin_required
 def add_appointment():
 
     if request.method == "POST":
@@ -51,7 +51,7 @@ def add_appointment():
 
 
 @appointment_bp.route("/edit_appointment/<int:id>", methods=["GET", "POST"])
-@login_required
+@admin_required
 def edit_appointment(id):
 
     appointment = Appointment.query.get_or_404(id)
@@ -74,7 +74,7 @@ def edit_appointment(id):
 
 
 @appointment_bp.route("/delete_appointment/<int:id>")
-@login_required
+@admin_required
 def delete_appointment(id):
 
     appointment = Appointment.query.get_or_404(id)

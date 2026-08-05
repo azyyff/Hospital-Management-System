@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from database import db
 from models import Patient
-from auth import login_required
+from auth import login_required, admin_required
 
 patient_bp = Blueprint("patient", __name__)
 
@@ -30,7 +30,7 @@ def patients():
 
 
 @patient_bp.route("/add_patient", methods=["GET", "POST"])
-@login_required
+@admin_required
 def add_patient():
 
     if request.method == "POST":
@@ -52,7 +52,7 @@ def add_patient():
 
 
 @patient_bp.route("/edit_patient/<int:id>", methods=["GET", "POST"])
-@login_required
+@admin_required
 def edit_patient(id):
 
     patient = Patient.query.get_or_404(id)
@@ -74,7 +74,7 @@ def edit_patient(id):
 
 
 @patient_bp.route("/delete_patient/<int:id>")
-@login_required
+@admin_required
 def delete_patient(id):
 
     patient = Patient.query.get_or_404(id)

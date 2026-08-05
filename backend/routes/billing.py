@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect
 from database import db
 from models import Bill
-from auth import login_required
+from auth import login_required, admin_required
 
 billing_bp = Blueprint("billing", __name__)
 
@@ -30,7 +30,7 @@ def billing():
 
 
 @billing_bp.route("/add_bill", methods=["GET", "POST"])
-@login_required
+@admin_required
 def add_bill():
 
     if request.method == "POST":
@@ -51,7 +51,7 @@ def add_bill():
 
 
 @billing_bp.route("/edit_bill/<int:id>", methods=["GET", "POST"])
-@login_required
+@admin_required
 def edit_bill(id):
 
     bill = Bill.query.get_or_404(id)
@@ -71,7 +71,7 @@ def edit_bill(id):
 
 
 @billing_bp.route("/delete_bill/<int:id>")
-@login_required
+@admin_required
 def delete_bill(id):
 
     bill = Bill.query.get_or_404(id)
