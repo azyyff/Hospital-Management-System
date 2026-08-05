@@ -5,7 +5,9 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t hospital-management .'
+                dir('backend') {
+                    sh 'docker build -t hospital-management .'
+                }
             }
         }
 
