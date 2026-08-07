@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"hospital-service","namespace":"default"},"spec":{"ports":[{"nodePort":30080,"port":5000,"targetPort":5000}],"selector":{"app":"hospital-app"},"type":"NodePort"}}
+  creationTimestamp: "2026-08-06T06:32:06Z"
+  name: hospital-service
+  namespace: default
+  resourceVersion: "1163"
+  uid: c2e0b9b3-20ca-4fce-97a1-65e4b6357fe8
+spec:
+  clusterIP: 10.43.80.196
+  clusterIPs:
+  - 10.43.80.196
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30080
+    port: 5000
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    app: hospital-app
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
