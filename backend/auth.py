@@ -20,7 +20,7 @@ def admin_required(f):
         if "user" not in session:
             return redirect("/login")
 
-        if session.get("role") != "Admin":
+        if session.get("role") != "admin":
             return redirect("/")
 
         return f(*args, **kwargs)

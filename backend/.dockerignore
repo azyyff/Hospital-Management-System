@@ -1,0 +1,7 @@
+*.tar
+image_extract/
+recover/
+__pycache__/
+*.pyc
+.git/
+.gitignore

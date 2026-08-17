@@ -11,3 +11,5 @@ MarkupSafe==3.0.3
 greenlet==3.2.5
 reportlab
 gunicorn
+PyMySQL==1.1.2
+cryptography

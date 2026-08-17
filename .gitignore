@@ -7,3 +7,31 @@ patient_records/
 doctor_records/
 billing/
 backups/
+
+# Docker image archives
+*.tar
+
+# Extracted/recovery files
+backend/image_extract/
+backend/recover/
+
+# Backup/old source files
+*.old
+
+# Environment/secrets
+.env
+.env.*
+*.pem
+
+# Terraform state and local files
+terraform.tfstate
+terraform.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Terraform
+**/.terraform/
+**/.terraform.tfstate.lock.info
+**/terraform.tfstate
+**/terraform.tfstate.*
+!**/.terraform.lock.hcl

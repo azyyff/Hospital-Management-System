@@ -9,17 +9,13 @@ patient_bp = Blueprint("patient", __name__)
 @patient_bp.route("/patients")
 @login_required
 def patients():
-
-    search = request.args.get("search", "")
+    search = request.args.get("search", "").strip()
 
     if search:
-
         patient_list = Patient.query.filter(
             Patient.name.ilike(f"%{search}%")
         ).all()
-
     else:
-
         patient_list = Patient.query.all()
 
     return render_template(
@@ -32,9 +28,7 @@ def patients():
 @patient_bp.route("/add_patient", methods=["GET", "POST"])
 @admin_required
 def add_patient():
-
     if request.method == "POST":
-
         patient = Patient(
             name=request.form["name"],
             age=request.form["age"],
@@ -44,6 +38,7 @@ def add_patient():
 
         db.session.add(patient)
         db.session.commit()
+
         flash("Patient added successfully!", "success")
 
         return redirect("/patients")
@@ -54,33 +49,34 @@ def add_patient():
 @patient_bp.route("/edit_patient/<int:id>", methods=["GET", "POST"])
 @admin_required
 def edit_patient(id):
-
     patient = Patient.query.get_or_404(id)
 
     if request.method == "POST":
-
         patient.name = request.form["name"]
         patient.age = request.form["age"]
         patient.gender = request.form["gender"]
         patient.disease = request.form["disease"]
 
         db.session.commit()
-        flash("Patient updated successfully!", "warning")
 
+        flash("Patient updated successfully!", "success")
 
         return redirect("/patients")
 
-    return render_template("edit_patient.html", patient=patient)
+    return render_template(
+        "edit_patient.html",
+        patient=patient
+    )
 
 
-@patient_bp.route("/delete_patient/<int:id>")
+@patient_bp.route("/delete_patient/<int:id>", methods=["GET", "POST"])
 @admin_required
 def delete_patient(id):
-
     patient = Patient.query.get_or_404(id)
 
     db.session.delete(patient)
     db.session.commit()
+
     flash("Patient deleted successfully!", "danger")
 
     return redirect("/patients")

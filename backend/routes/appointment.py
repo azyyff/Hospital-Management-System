@@ -1,9 +1,9 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, render_template, request, redirect, flash
 from flask_mail import Message
+from extensions import mail
 from database import db
 from models import Appointment
 from auth import login_required, admin_required
-from extensions import mail
 
 appointment_bp = Blueprint("appointment", __name__)
 
@@ -12,19 +12,13 @@ appointment_bp = Blueprint("appointment", __name__)
 @login_required
 def appointments():
 
-    search = request.args.get("search", "")
-
-    if search:
-        appointment_list = Appointment.query.filter(
-            Appointment.patient_name.ilike(f"%{search}%")
-        ).all()
-    else:
-        appointment_list = Appointment.query.all()
+    appointment_list = Appointment.query.order_by(
+        Appointment.id.desc()
+    ).all()
 
     return render_template(
         "appointments.html",
-        appointments=appointment_list,
-        search=search
+        appointments=appointment_list
     )
 
 
@@ -39,42 +33,61 @@ def add_appointment():
             email=request.form["email"],
             doctor_name=request.form["doctor_name"],
             appointment_date=request.form["appointment_date"],
-            status=request.form["status"]
+            status=request.form.get("status", "Scheduled")
         )
 
         db.session.add(appointment)
         db.session.commit()
 
+        # Send appointment confirmation email
         try:
             msg = Message(
                 subject="Hospital Appointment Confirmation",
-                recipients=[request.form["email"]]
+                recipients=[appointment.email]
             )
 
             msg.body = f"""
-Hello {request.form['patient_name']},
+Hello {appointment.patient_name},
 
-Your appointment has been confirmed.
+Your hospital appointment has been successfully scheduled.
 
-Doctor : {request.form['doctor_name']}
-Date   : {request.form['appointment_date']}
-Status : {request.form['status']}
+Appointment Details:
 
-Thank you,
+Patient: {appointment.patient_name}
+Doctor: {appointment.doctor_name}
+Date: {appointment.appointment_date}
+Status: {appointment.status}
+
+Thank you for choosing our hospital.
+
+Regards,
 Hospital Management System
 """
 
             mail.send(msg)
 
+            flash(
+                "Appointment added successfully and confirmation email sent!",
+                "success"
+            )
+
         except Exception as e:
-            print("Email Error:", e)
+            print("EMAIL ERROR:", str(e), flush=True)
+
+            flash(
+                "Appointment added, but email could not be sent.",
+                "warning"
+            )
 
         return redirect("/appointments")
 
     return render_template("add_appointment.html")
 
 
-@appointment_bp.route("/edit_appointment/<int:id>", methods=["GET", "POST"])
+@appointment_bp.route(
+    "/edit_appointment/<int:id>",
+    methods=["GET", "POST"]
+)
 @admin_required
 def edit_appointment(id):
 
@@ -86,9 +99,17 @@ def edit_appointment(id):
         appointment.email = request.form["email"]
         appointment.doctor_name = request.form["doctor_name"]
         appointment.appointment_date = request.form["appointment_date"]
-        appointment.status = request.form["status"]
+        appointment.status = request.form.get(
+            "status",
+            appointment.status
+        )
 
         db.session.commit()
+
+        flash(
+            "Appointment updated successfully!",
+            "success"
+        )
 
         return redirect("/appointments")
 
@@ -98,7 +119,10 @@ def edit_appointment(id):
     )
 
 
-@appointment_bp.route("/delete_appointment/<int:id>")
+@appointment_bp.route(
+    "/delete_appointment/<int:id>",
+    methods=["GET", "POST"]
+)
 @admin_required
 def delete_appointment(id):
 
@@ -106,5 +130,10 @@ def delete_appointment(id):
 
     db.session.delete(appointment)
     db.session.commit()
+
+    flash(
+        "Appointment deleted successfully!",
+        "danger"
+    )
 
     return redirect("/appointments")

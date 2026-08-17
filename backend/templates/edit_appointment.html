@@ -2,82 +2,106 @@
 
 {% block content %}
 
-<div class="card shadow">
+<div class="card-header bg-warning">
 
-    <div class="card-header bg-warning">
+    <h3>
+        <i class="bi bi-pencil-square"></i>
+        Edit Appointment
+    </h3>
 
-        <h3>
-            <i class="bi bi-pencil-square"></i>
-            Edit Appointment
-        </h3>
+</div>
 
-    </div>
+<div class="card-body">
 
-    <div class="card-body">
+    <form method="POST">
 
-        <form method="POST">
+        <div class="mb-3">
 
-            <div class="mb-3">
-                <label class="form-label">Patient Name</label>
-                <input type="text"
-                       class="form-control"
-                       name="patient_name"
-                       value="{{ appointment.patient_name }}"
-                       required>
-            </div>
+            <label class="form-label">Patient Name</label>
 
-            <div class="mb-3">
-                <label class="form-label">Doctor Name</label>
-                <input type="text"
-                       class="form-control"
-                       name="doctor_name"
-                       value="{{ appointment.doctor_name }}"
-                       required>
-            </div>
+            <input
+                type="text"
+                class="form-control"
+                name="patient_name"
+                value="{{ appointment.patient_name }}"
+                required>
 
-            <div class="mb-3">
-                <label class="form-label">Appointment Date</label>
-                <input type="date"
-                       class="form-control"
-                       name="appointment_date"
-                       value="{{ appointment.appointment_date }}"
-                       required>
-            </div>
+        </div>
 
-            <div class="mb-3">
+        <div class="mb-3">
 
-                <label class="form-label">Status</label>
+            <label class="form-label">Patient Email</label>
 
-                <select name="status" class="form-select">
+            <input
+                type="email"
+                class="form-control"
+                name="email"
+                value="{{ appointment.email }}"
+                required>
 
-                    <option {% if appointment.status=="Scheduled" %}selected{% endif %}>
-                        Scheduled
-                    </option>
+        </div>
 
-                    <option {% if appointment.status=="Completed" %}selected{% endif %}>
-                        Completed
-                    </option>
+        <div class="mb-3">
 
-                    <option {% if appointment.status=="Cancelled" %}selected{% endif %}>
-                        Cancelled
-                    </option>
+            <label class="form-label">Doctor Name</label>
 
-                </select>
+            <input
+                type="text"
+                class="form-control"
+                name="doctor_name"
+                value="{{ appointment.doctor_name }}"
+                required>
 
-            </div>
+        </div>
 
-            <button class="btn btn-warning">
-                <i class="bi bi-check-circle"></i>
-                Update Appointment
-            </button>
+        <div class="mb-3">
 
-            <a href="/appointments" class="btn btn-secondary">
-                Cancel
-            </a>
+            <label class="form-label">Appointment Date</label>
 
-        </form>
+            <input
+                type="date"
+                class="form-control"
+                name="appointment_date"
+                value="{{ appointment.appointment_date }}"
+                required>
 
-    </div>
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">Status</label>
+
+            <select name="status" class="form-select">
+
+                <option value="Scheduled"
+                    {% if appointment.status == "Scheduled" %}selected{% endif %}>
+                    Scheduled
+                </option>
+
+                <option value="Completed"
+                    {% if appointment.status == "Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+
+                <option value="Cancelled"
+                    {% if appointment.status == "Cancelled" %}selected{% endif %}>
+                    Cancelled
+                </option>
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-warning">
+            <i class="bi bi-check-circle"></i>
+            Update Appointment
+        </button>
+
+        <a href="/appointments" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
 
 </div>
 

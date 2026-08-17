@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hospital-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hospital-app
+
+  template:
+    metadata:
+      labels:
+        app: hospital-app
+
+    spec:
+      containers:
+      - name: hospital-app
+        image: localhost/hospital-management:v1
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 5000
